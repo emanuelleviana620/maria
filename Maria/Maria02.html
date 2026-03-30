@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title> Surpresa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: 
+    linear-gradient(rgba(240,234,214,0.85), rgba(240,234,214,0.85)),
+    url("fundo.jpg") no-repeat center center;
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: #701C1C;
+
+  animation: fundoMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes fundoMove {
+  from { background-position: center; }
+  to { background-position: top; }
+}
+
+/* TEXTURA */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* TEXTO GLITCH */
+.bg-text {
+  position: absolute;
+  font-size: 120px;
+  font-weight: bold;
+  color: #701C1C;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cinzel', serif;
+  opacity: 0.15;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.bg-text::before,
+.bg-text::after {
+  content: "dont call me\A maria";
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+}
+
+.bg-text::before {
+  color: red;
+  animation: glitch1 1s infinite;
+}
+
+.bg-text::after {
+  color: black;
+  animation: glitch2 1s infinite;
+}
+
+@keyframes glitch1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch2 {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+/* LUZ */
+.light {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(112,28,28,0.2), transparent 70%);
+  top: 50%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  filter: blur(60px);
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+/* FOTO */
+.quadro {
+  width: 260px;
+  border-radius: 20px;
+  padding: 6px;
+  background: linear-gradient(45deg, #701C1C, #a52a2a);
+  box-shadow: 
+    0 0 25px rgba(112,28,28,0.6),
+    0 10px 40px rgba(0,0,0,0.4);
+  border: 2px solid #F0EAD6;
+}
+
+.quadro img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* TEXTO */
+.texto {
+  max-width: 320px;
+  margin-left: 30px;
+}
+
+.texto h1 {
+  color: #701C1C;
+}
+
+.texto h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: #701C1C;
+  margin-top: 10px;
+}
+
+.glow {
+  text-shadow: 0 0 8px rgba(112,28,28,0.4);
+}
+
+/* CIGARROS */
+.bolo {
+  position: absolute;
+  top: -80px;
+  font-size: 28px;
+  animation: cair linear infinite;
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* FUMAÇA */
+.smoke {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(112,28,28,0.15), transparent 70%);
+  filter: blur(40px);
+  animation: subir 10s infinite ease-in-out;
+}
+
+@keyframes subir {
+  from { transform: translateY(50px) scale(0.8); }
+  to { transform: translateY(-200px) scale(1.4); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="light"></div>
+
+<div class="bg-text">
+  dont call<br> me<br>maria
+</div>
+
+<div class="container">
+
+  <div class="quadro">
+    <img src="foto.jpg">
+  </div>
+
+  <div class="texto">
+    <h1 class="glow">Feliz Aniversário, Maria </h1>
+
+    <p>
+      <br>Vou começar esta espécie de cartão te agradecendo por me ensinar, me inspirar
+       e fazer a diferença. Mesmo que pareça repetitivo, eu gosto de frisar justamente
+       estas coisas, você é uma pessoa incrível demais e eu fico extremamente feliz
+        por ter te conhecido.<br>
+     <br>Você transforma tudo por onde passa e é o meu 'ponto de referência duvidoso'
+      ksksks. Sou uma grande fã do seu trabalho e, sempre que me perguntam, faço
+       questão de falar sem hesitação nenhuma da pessoa incrível, super, hiper,
+        mega inteligente e cheia de feitos admiráveis que você é.<br>                                                                     
+      <span class="glow">Que você alcance o mundo com suas ideias tenho um carinho muito grande por ti </span> 🌟
+      
+    </p>
+  </div>
+
+</div>
+
+<script>
+
+/* 🚬 */
+setInterval(() => {
+  let b = document.createElement("div");
+  b.classList.add("bolo");
+  b.innerHTML = "🚬";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.animationDuration = (Math.random()*2 + 3) + "s";
+  document.body.appendChild(b);
+
+  setTimeout(() => b.remove(), 6000);
+}, 500);
+
+/* ✦ */
+setInterval(() => {
+  let p = document.createElement("div");
+  p.innerHTML = "✦";
+  p.style.position = "absolute";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.top = Math.random() * 100 + "vh";
+  p.style.opacity = Math.random();
+  p.style.color = "#701C1C";
+  document.body.appendChild(p);
+
+  setTimeout(() => p.remove(), 4000);
+}, 200);
+
+/* 🌫️ */
+setInterval(() => {
+  let s = document.createElement("div");
+  s.classList.add("smoke");
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = "80vh";
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 10000);
+}, 1200);
+
+</script>
+
+</body>
+</html>
